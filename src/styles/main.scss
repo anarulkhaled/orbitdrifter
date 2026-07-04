@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #090816;
+  color: #f4f2ff;
+}
+
+.game-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+
+  &__panel {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    background: rgba(15, 12, 35, 0.65);
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: 0.75rem;
+    padding: 0.6rem 1.1rem;
+    backdrop-filter: blur(6px);
+  }
+
+  &__title {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #7dd3fc;
+  }
+
+  &__stat {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__hint {
+    max-width: 22rem;
+    font-size: 0.85rem;
+    color: rgba(244, 242, 255, 0.75);
+    margin: 0;
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 8, 22, 0.72);
+  backdrop-filter: blur(4px);
+
+  &__card {
+    text-align: center;
+    background: rgba(24, 18, 51, 0.9);
+    border: 1px solid rgba(125, 211, 252, 0.4);
+    border-radius: 1rem;
+    padding: 2.5rem 3rem;
+    max-width: 26rem;
+
+    h1 {
+      margin: 0 0 0.75rem;
+      color: #facc15;
+    }
+
+    p {
+      color: rgba(244, 242, 255, 0.8);
+      margin: 0 0 1.5rem;
+    }
+
+    button {
+      background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.7rem 1.6rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0f0c23;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+
+      &:hover {
+        transform: translateY(-1px);
+      }
+    }
+  }
+}
+
+.credits {
+  position: absolute;
+  bottom: 1rem;
+  right: 1.25rem;
+  font-size: 0.8rem;
+  color: rgba(244, 242, 255, 0.6);
+
+  strong {
+    color: #7dd3fc;
+  }
+}
